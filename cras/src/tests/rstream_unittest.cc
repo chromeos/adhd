@@ -510,17 +510,25 @@ unsigned int buffer_share_id_offset(const struct buffer_share* mix,
 }
 void ewma_power_init(struct ewma_power* ewma,
                      snd_pcm_format_t fmt,
-                     unsigned int rate) {}
+                     unsigned int rate) {
+  ewma->fmt = fmt;
+}
 
 void ewma_power_calculate(struct ewma_power* ewma,
-                          const int16_t* buf,
+                          const uint8_t* buf,
                           unsigned int channels,
                           unsigned int size) {
+  int width = snd_pcm_format_physical_width(ewma->fmt);
+  if (width <= 0) {
+    return;
+  }
+  const size_t frame_bytes = static_cast<size_t>(width / 8) * channels;
   unsigned val = 0;
-  for (unsigned int i = 0; i < size * channels; i += channels) {
+  for (size_t i = 0; i < size * frame_bytes; i++) {
     val += buf[i];
   }
-  (void)val;
+  volatile unsigned sink = val;
+  (void)sink;
 }
 
 void cras_system_state_stream_added(enum CRAS_STREAM_DIRECTION direction,

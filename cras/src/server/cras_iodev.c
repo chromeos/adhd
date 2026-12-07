@@ -1432,8 +1432,8 @@ int cras_iodev_put_output_buffer(struct cras_iodev* iodev,
     }
   }
 
-  ewma_power_calculate(&iodev->ewma, (int16_t*)frames,
-                       iodev->format->num_channels, nframes);
+  ewma_power_calculate(&iodev->ewma, frames, iodev->format->num_channels,
+                       nframes);
 
   rc = apply_dsp(iodev, frames, nframes);
   if (rc) {
@@ -1545,8 +1545,7 @@ int cras_iodev_get_input_buffer(struct cras_iodev* iodev,
       return rc;
     }
     ewma_power_calculate_area(
-        &iodev->ewma,
-        (int16_t*)(hw_buffer + iodev->input_dsp_offset * frame_bytes),
+        &iodev->ewma, hw_buffer + iodev->input_dsp_offset * frame_bytes,
         data->area, *ret_frames - iodev->input_dsp_offset);
   }
 

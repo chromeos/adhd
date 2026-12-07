@@ -3225,12 +3225,12 @@ void ewma_power_init(struct ewma_power* ewma,
                      unsigned int rate) {};
 
 void ewma_power_calculate(struct ewma_power* ewma,
-                          const int16_t* buf,
+                          const uint8_t* buf,
                           unsigned int channels,
                           unsigned int size) {};
 
 void ewma_power_calculate_area(struct ewma_power* ewma,
-                               const int16_t* buf,
+                               const uint8_t* buf,
                                struct cras_audio_area* area,
                                unsigned int size) {};
 

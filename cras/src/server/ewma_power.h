@@ -51,26 +51,31 @@ void ewma_power_init(struct ewma_power* ewma,
                      unsigned int rate);
 
 /*
- * Feeds an audio buffer to ewma_power object to calculate the
+ * Feeds an interleaved audio buffer to ewma_power object to calculate the
  * latest power value.
  * Args:
  *    ewma - The ewma_power object to calculate power.
- *    buf - Pointer to the audio data.
+ *    buf - Pointer to the raw interleaved audio bytes.
  *    channels - Number of channels of the audio data.
  *    size - Length in frames of the audio data.
  */
 void ewma_power_calculate(struct ewma_power* ewma,
-                          const int16_t* buf,
+                          const uint8_t* buf,
                           unsigned int channels,
                           unsigned int size);
 
 /*
- * Feeds non-interleaved audio data to ewma_power to calculate the
- * latest power value. This is similar to ewma_power_calculate but
- * accepts cras_audio_area.
+ * Feeds interleaved audio data to ewma_power to calculate the latest power
+ * value, using |area| for the channel count and active channel selection
+ * (channels with ch_set != 0).
+ * Args:
+ *    ewma - The ewma_power object to calculate power.
+ *    buf - Pointer to the raw interleaved audio bytes.
+ *    area - Audio area describing total and active channels.
+ *    size - Length in frames of the audio data.
  */
 void ewma_power_calculate_area(struct ewma_power* ewma,
-                               const int16_t* buf,
+                               const uint8_t* buf,
                                struct cras_audio_area* area,
                                unsigned int size);
 

@@ -574,8 +574,8 @@ void cras_rstream_update_input_write_pointer(struct cras_rstream* rstream) {
     // cras_shm_buffer_written
     dst = cras_shm_get_writeable_frames(rstream->shm, nwritten, &nfr);
     if (dst != NULL) {
-      ewma_power_calculate(&rstream->ewma, (int16_t*)dst,
-                           rstream->format.num_channels, nfr);
+      ewma_power_calculate(&rstream->ewma, dst, rstream->format.num_channels,
+                           nfr);
       cras_ewma_power_reporter_report(rstream->stream_id, &rstream->ewma);
     }
   }
@@ -598,8 +598,8 @@ void cras_rstream_update_output_read_pointer(struct cras_rstream* rstream) {
     if (src == NULL) {
       break;
     }
-    ewma_power_calculate(&rstream->ewma, (int16_t*)src,
-                         rstream->format.num_channels, nfr);
+    ewma_power_calculate(&rstream->ewma, src, rstream->format.num_channels,
+                         nfr);
     offset += nfr;
   }
 
