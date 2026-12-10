@@ -128,3 +128,4 @@ sigaltstack: 1
 pselect6: 1
 alarm: 1
 mbind: 1
+memfd_create: 1
