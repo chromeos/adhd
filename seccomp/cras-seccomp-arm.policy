@@ -52,6 +52,7 @@ unlink: 1
 lsetxattr: 1
 rt_sigprocmask: 1
 ftruncate: 1
+ftruncate64: 1
 fallocate: 1
 futex: 1
 futex_time64: 1
@@ -134,3 +135,4 @@ sigaltstack: 1
 pselect6: 1
 setitimer: 1
 mbind: 1
+memfd_create: 1
