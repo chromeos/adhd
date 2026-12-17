@@ -113,18 +113,21 @@ TEST(BtManager, SwitchStackThenBackToDefault) {
 }  // namespace
 
 extern "C" {
+// Stub dbus_bus_{add,remove}_match directly instead of relying on interposing
+// libdbus internal calls to dbus_connection_send*, which breaks when libdbus
+// is linked with -Bsymbolic-non-weak.
+void dbus_bus_add_match(DBusConnection* connection,
+                        const char* rule,
+                        DBusError* error) {}
+void dbus_bus_remove_match(DBusConnection* connection,
+                           const char* rule,
+                           DBusError* error) {}
+
 dbus_bool_t dbus_connection_send_with_reply(DBusConnection* connection,
                                             DBusMessage* message,
                                             DBusPendingCall** pending_return,
                                             int timeout_milliseconds) {
   return true;
-}
-DBusMessage* dbus_connection_send_with_reply_and_block(
-    DBusConnection* connection,
-    DBusMessage* message,
-    int timeout_milliseconds,
-    DBusError* error) {
-  return NULL;
 }
 
 dbus_bool_t dbus_connection_add_filter(DBusConnection* connection,
@@ -132,11 +135,6 @@ dbus_bool_t dbus_connection_add_filter(DBusConnection* connection,
                                        void* user_data,
                                        DBusFreeFunction free_data_function) {
   dbus_connection_add_filter_called++;
-  return true;
-}
-dbus_bool_t dbus_connection_send(DBusConnection* connection,
-                                 DBusMessage* message,
-                                 dbus_uint32_t* sefial) {
   return true;
 }
 void dbus_connection_remove_filter(DBusConnection* connection,
